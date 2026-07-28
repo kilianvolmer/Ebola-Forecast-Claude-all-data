@@ -1,0 +1,13 @@
+forecast_date,anchor_date,country,metric,quantity,median,lo50,hi50,lo90,hi90
+2026-07-28,2026-07-25,Democratic Republic of the Congo,cases,reporting_rate,0.350,0.280,0.440,0.200,0.580
+2026-07-28,2026-07-25,Democratic Republic of the Congo,cases,underreporting_rate,0.650,0.560,0.720,0.420,0.800
+2026-07-28,2026-07-25,Democratic Republic of the Congo,cases,underreporting_factor,2.86,2.27,3.57,1.72,5.00
+2026-07-28,2026-07-25,Democratic Republic of the Congo,deaths,reporting_rate,0.470,0.390,0.570,0.280,0.720
+2026-07-28,2026-07-25,Democratic Republic of the Congo,deaths,underreporting_rate,0.530,0.430,0.610,0.280,0.720
+2026-07-28,2026-07-25,Democratic Republic of the Congo,deaths,underreporting_factor,2.13,1.75,2.56,1.39,3.57
+2026-07-28,2026-07-21,Uganda,cases,reporting_rate,0.850,0.770,0.920,0.600,0.960
+2026-07-28,2026-07-21,Uganda,cases,underreporting_rate,0.150,0.080,0.230,0.040,0.400
+2026-07-28,2026-07-21,Uganda,cases,underreporting_factor,1.18,1.09,1.30,1.04,1.67
+2026-07-28,2026-07-21,Uganda,deaths,reporting_rate,0.667,0.550,0.780,0.360,0.930
+2026-07-28,2026-07-21,Uganda,deaths,underreporting_rate,0.333,0.220,0.450,0.070,0.640
+2026-07-28,2026-07-21,Uganda,deaths,underreporting_factor,1.50,1.28,1.82,1.08,2.78
