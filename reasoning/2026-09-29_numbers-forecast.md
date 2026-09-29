@@ -34,7 +34,7 @@ separate spillover forecast.
 
 | File | What I took from it |
 |---|---|
-| `data/processed/DRC_numerical_data_daily.csv` | DRC daily cumulative confirmed cases/deaths/recoveries, 2026-05-14 → **2026-09-26**. Eight new rows since last run: 09-20 **7733/3732**, 09-21 **7773/3759/1935**, 09-22 **7820/3779/1951**, 09-23 **7890/3799**, 09-24 **7946/3833**, 09-25 **7989/3852**, 09-26 **8067/3901**; 09-19 now also carries recoveries **1879**. No negative daily steps. **One regression:** the 2026-09-16 deaths cell, which was 3605 last run, is now **blank** (cases 7475 retained); this affects only one rolling-window point and is handled in §4a |
+| `data/processed/DRC_numerical_data_daily.csv` | DRC daily cumulative confirmed cases/deaths/recoveries, 2026-05-14 → **2026-09-26**. Eight new rows since last run: 09-20 **7733/3732**, 09-21 **7773/3759/1935**, 09-22 **7820/3779/1951**, 09-23 **7890/3799**, 09-24 **7946/3833**, 09-25 **7989/3852**, 09-26 **8067/3901**; 09-19 now also carries recoveries **1879**. No negative daily steps. **One regression:** the 2026-09-16 deaths cell, which was 3605 last run, is now **blank** (cases 7475 retained); this affects only one rolling-window point and is handled in §1a(iv) |
 | `data/processed/DRC_numerical_data_daily_metadata.json` | Provenance (INSP sitreps via the INRB-UMIE/BDBV2026-Data GitHub CSVs). GitHub CSVs `latest_date` **2026-09-21**, `latest_value` **7773 / 3759 / 1935** — matching the combined CSV exactly. `insp_fallback` for **2026-09-26** = SitRep **N°135** (`https://insp.cd/sitrep-n135-mve-bdbv-26-09-2026/`, PDF `SitRep_MVEBDB_135_26_09_2026.pdf`, `downloaded_report: false`) giving **8067 / 3901**; `insp_gap_fallbacks` adds 09-20 (N°129), 09-22 (N°131), 09-23 (N°132), 09-24 (N°133), 09-25 (N°134). **Parse-quality flags:** the 09-23/09-24/09-25 fallbacks emitted `national_cumulative_recovered_cases` of "70", "56", "43" (daily discharges mis-parsed as cumulative); the combined CSV correctly drops them (blank) |
 | `data/spread-summaries/spread_summary.json` | Day-by-day INSP/WHO narrative to **2026-09-26**. DRC record `status: "active"`, `last_confirmed_case_date 2026-09-26`. **SitRep N°135 (26 Sep): 78 new confirmed cases nationally — Ituri 57, North Kivu 17, Haut-Uélé 3, Bas-Uélé 1 — including 34 community deaths confirmed by post-mortem swab; 15 further confirmed deaths in treatment centres (13 Ituri, 1 NK, 1 Haut-Uélé), 49 confirmed deaths for the day; 37 patients declared cured; of 422 new samples analysed, 78 positive (18.5 %); cumulative 8,067 confirmed cases and 3,901 confirmed deaths (CFR 48.4 %), 2,070 recoveries, 773 patients in isolation; no new health zone in 24 h, 63 of 167 health zones (37.7 %) in seven provinces.** Daily national splits for N°129–N°135 (20–26 Sep) used in §1a(ii). Province records: **Ituri 6,155 / 2,834 (CFR 46.0 %), 28 of 36 health zones; North Kivu 1,523 / 906 (CFR 59.5 %), 16 of 34 health zones.** **WHO external situation report 19 (data as of 20 September) is new: 7,733 / 3,732 (CFR 48.3 %), +475 cases and +222 deaths since report 18; Dungu health zone (Haut-Uélé, South Sudan border) newly affected, 63 health zones in seven provinces; over 31 Aug–20 Sep 1,633 confirmed cases nationally, −5.0 % on the preceding 21 days; Ituri −25.8 % (1,255 → 931), Haut-Uélé −18.3 %, Nord-Kivu +72.7 % (341 → 589) with "highest incidence in mid-September before an apparent decline in the most recent days", Tshopo 10 → 20. Health-zone detail: Bunia −29.5 % (376 → 265), Rwampara −45.3 % (190 → 104), Mongbwalu +79.5 % (44 → 79).** Nyankunde last confirmed case 20 Sep; Aru now `silent` (28 Aug); Logo last confirmed case 4 Sep; Uganda `ended` (21 Jun) |
 | `data/npi-summaries/npi_summary.json` | **Provincial samples analysed and positives, every day 20–26 September** (the discriminating series, §4c); national alert cascade daily to 26 September; contact follow-up daily to 26 September (**74.7 % on 26 Sep, down from 83.4 % on 23 Sep**, 23,187/31,034); **Ituri safe-burial pillar 20–24 Sep: 78, —, 104, 91, 72 death alerts with 13, 19, 25, 9 bodies unswabbed**; North Kivu burial pillar 50/54/54/40 alerts with a **team attacked at the Katula cemetery, Beni (24 Sep)** and four swab failures on 25 Sep; points of entry 100 % functional 20–24 Sep, 243,796–273,221 travellers/day, 97.5–98.1 % screened |
@@ -157,9 +157,8 @@ error rather than +15 %.
 3. **Death:case ratio raised** from the prior 0.475 → 0.468 path to **0.505 → 0.490**, because the
    observed ratio rose to 0.511 — the lag effect the prior run flagged as a P75/P95 risk has
    materialised in the median.
-4. **Increment intervals widened again** at +2..+4 (§4h): effective σ 0.16 / 0.235 / 0.31 / 0.385
-   against last run's 0.16 / 0.24 / 0.33 / 0.42 on the same *relative* basis but on a smaller median,
-   with an explicit asymmetric upper add-on above P85.
+4. **Increment intervals widened again** at +2..+4 (§4h): effective σ 0.16 / 0.235 / 0.31 / 0.385,
+   with an explicit asymmetric upper add-on above P85 for reconciliation and resurgence.
 5. **Nineteen quantiles instead of five.** The schema now requires lo90…hi90; each remains a single
    coherent scenario path, so `cumulative = anchor + Σ new` holds at every quantile.
 6. **Uganda rows dropped** — the task scope is DRC only this run.
@@ -444,9 +443,9 @@ essentially level with the last four days (61.75/day, but on the week's largest 
 
 **Central weekly growth 0.90, 0.89, 0.89, 0.88.** Geometric mean over the four weeks
 (0.90 × 0.89 × 0.89 × 0.88)^(1/4): product = 0.90×0.89 = 0.801; ×0.89 = 0.712890; ×0.88 = 0.627343;
-ln 0.627343 = −0.466223; /4 = −0.116556; e^(−0.116556) = **0.890/week** — i.e. **exactly the ensemble
-mean (0.8887)**, above the ensemble median (0.8535) and above the last observed ratio (0.837), a
-deliberate but much smaller upward hedge than last run's.
+ln 0.627343 = −0.466223; /4 = −0.116556; e^(−0.116556) = **0.890/week** — i.e. **essentially the
+ensemble mean (0.8887)**, above the ensemble median (0.8535) and above the last observed ratio
+(0.837), a deliberate but much smaller upward hedge than last run's.
 
 The structural path underneath it, which is what fixes the shape:
 
@@ -463,10 +462,10 @@ Ituri's assumed **0.87–0.88/week** sits between its last observed ratio (0.812
 (§4c) and two big zones measured at −29.5 % (Bunia) and −45.3 % (Rwampara). It is held above 0.812
 because Mongbwalu is measured at **+79.5 %** and Africa CDC's earlier "some Ituri zones showing slight
 increases" has not been retracted.
-North Kivu's assumed **0.90–0.92/week** is well above its last ratio (0.910 → so essentially at it)
-and far below WHO's smoothed 1.200; the province is the main upside risk (Beni/Mabalako clusters, the
-Beni providers' strike from 21 September, the Katula cemetery violence) and the main downside risk
-(positivity already down to 9.8 %, bed pressure resolved, Biena 13 days case-free).
+North Kivu's assumed **0.90–0.92/week** is essentially at its last ratio (0.910) and far below WHO's
+smoothed 1.200; the province is the main upside risk (Beni/Mabalako clusters, the Beni providers'
+strike from 21 September, the Katula cemetery violence) and the main downside risk (positivity already
+down to 9.8 %, bed pressure resolved, Biena 13 days case-free).
 "Other" is held near flat (0.95–0.98) because Haut-Uélé is falling (−18.3 %) but Tshopo is rising
 (10 → 20) and two new zones were seeded in the last 21 days.
 Four-week geometric mean of the structural total (251/395)^(1/4) = e^(ln 0.635443 / 4) =
@@ -546,18 +545,19 @@ above the two-week 0.491 and the four-week 0.489, with a slight downward drift. 
 
 These roughly offset, with the downward force slightly ahead by +4 as the mix shifts to North Kivu.
 
-* +1: 0.505 × 400 = 202.0 → **200**; cumulative **4,101**
-* +2: 0.500 × 310 = 155.0 → **155**; cumulative **4,256**
-* +3: 0.495 × 275 = 136.1 → **136**; cumulative **4,392**
-* +4: 0.490 × 245 = 120.1 → **120**; cumulative **4,512**
+* +1: 0.505 × 400 = 202.0 → **202**; cumulative **4,103**
+* +2: 0.500 × 310 = 155.0 → **155**; cumulative **4,258**
+* +3: 0.495 × 275 = 136.1 → **136**; cumulative **4,394**
+* +4: 0.490 × 245 = 120.1 → **120**; cumulative **4,514**
 
-Implied crude cumulative CFR: **48.44 %, 48.49 %, 48.51 %, 48.52 %** — drifting up ~0.16 points from
-the observed 48.36 %, which is the correct direction for a declining epidemic with a case-to-death
-lag, and far below the 65.33 % resolved-case figure. Implied deaths/day at +1 = 200/8 = **25.0**,
-against the observed 28.9/day, i.e. falling in step with cases. Increment CFR over the four weeks
-**611/1,230 = 49.7 %**, against the last fortnight's observed 426/867 = **49.1 %** and the last week's
-**51.1 %** — marginally above the fortnight and below the last week, and at the top of the in-repo
-historical BDBV **25–51 %** band, as this outbreak has been throughout.
+Implied crude cumulative CFR: 4103/8467 = **48.46 %**, 4258/8777 = **48.51 %**, 4394/9052 =
+**48.54 %**, 4514/9297 = **48.55 %** — drifting up ~0.19 points from the observed 48.36 %, which is
+the correct direction for a declining epidemic with a case-to-death lag, and far below the 65.33 %
+resolved-case figure. Implied deaths/day at +1 = 202/8 = **25.3**, against the observed 28.9/day,
+i.e. falling in step with cases. Increment CFR over the four weeks **613/1,230 = 49.8 %**, against the
+last fortnight's observed 426/867 = **49.1 %** and the last week's **51.1 %** — above the fortnight
+and below the last week, and at the top of the in-repo historical BDBV **25–51 %** band, where this
+outbreak has been throughout.
 
 *Lag treatment.* Deaths are modelled off same-window cases rather than lagged cases because **62.9 %
 of confirmed deaths in this series are community deaths confirmed by post-mortem swab** — for those
@@ -606,14 +606,14 @@ this series has been upward and the 22 July dump was 272 cases, 10.7 % of the th
 (b) **a North Kivu / new-zone resurgence** on top of the Beni strike and burial-team violence. I add
 **+15/+10/+15/+25 at P90** and **+60/+40/+60/+80 at P95** (P95 total add-on 240 = **3.0 %** of the
 8,067 anchor, well inside precedent). The resulting +4 effective σ is **0.385 downward and 0.475
-upward** — deliberately asymmetric.
+upward** (ln(245/130)/1.645 = 0.385; ln(535/245)/1.645 = 0.475) — deliberately asymmetric.
 
 | Path | +1 increment | weekly g (+2…+4) | death:case | Scenario |
 |---|---|---|---|---|
 | **P05** | 305 | 0.782 | 0.470 → 0.432 | The decline steepens: Ituri's −25.8 %/21 days generalises and Rwampara-type collapses (−45.3 %) spread, North Kivu keeps falling from 9.8 % positivity and Biena-type zones cross 21 days case-free (seven zones already past 42 days), the Bunia/Mongbwalu Ervebo rings contribute at +3/+4, and case management keeps improving (occupancy 37.4 %, resolved CFR easing) |
 | **P25** | 360 | 0.841 | 0.492 → 0.466 | The short-window estimators (#2 0.782, #3 0.810, #7 0.837, #10 0.840) are the true trend: a sustained 15–16 %/week decline, i.e. the last two weeks repeat |
 | **P50** | 400 | 0.885 | 0.505 → 0.490 | An ~11 %/week decline, centred on the ensemble mean with the province structure of §4f; laboratory expansion cushions the reported series relative to true incidence |
-| **P75** | 445 | 0.931 | 0.521 → 0.519 | The long-window estimators (#4 0.957, #5 0.973, #8 0.983, #9 0.998) are closer to right and the national curve flattens near 350/week: North Kivu re-accelerates from Beni/Mabalako, the newly seeded Bulu and Dungu zones establish local transmission, Mongbwalu-type increases spread inside Ituri, and deaths lag up as the admitted cohort resolves |
+| **P75** | 445 | 0.931 | 0.521 → 0.520 | The long-window estimators (#4 0.957, #5 0.973, #8 0.983, #9 0.998) are closer to right and the national curve flattens near 350/week: North Kivu re-accelerates from Beni/Mabalako, the newly seeded Bulu and Dungu zones establish local transmission, Mongbwalu-type increases spread inside Ituri, and deaths lag up as the admitted cohort resolves |
 | **P95** | 580 | ~1.00 plus resurgence and reconciliation | 0.545 → 0.558 | The reported fall was substantially a detection artifact of the strikes (Beni from 21 Sep, Sud-Ubangi), burial-team violence and unswabbed bodies; undetected chains surface; North Kivu returns to its WHO-measured +72.7 %/period; **plus retrospective reconciliation** of ~240 cases (3.0 % of the anchor) and of intra-CTE deaths pending allocation |
 
 **Case increments and cumulatives (19 quantiles)**
@@ -645,20 +645,20 @@ upward** — deliberately asymmetric.
 | | ratio (+1…+4) | +1 | +2 | +3 | +4 | cum +1 | cum +2 | cum +3 | cum +4 |
 |---|---|---|---|---|---|---|---|---|---|
 | lo90 (P05) | .470 .455 .442 .432 | 143 | 96 | 73 | 56 | 4,044 | 4,140 | 4,213 | 4,269 |
-| lo80 (P10) | .478 .465 .453 .444 | 155 | 107 | 84 | 66 | 4,056 | 4,163 | 4,247 | 4,313 |
-| lo70 (P15) | .483 .471 .460 .452 | 164 | 115 | 92 | 74 | 4,065 | 4,180 | 4,272 | 4,346 |
+| lo80 (P10) | .478 .465 .453 .443 | 155 | 107 | 84 | 66 | 4,056 | 4,163 | 4,247 | 4,313 |
+| lo70 (P15) | .483 .471 .460 .451 | 164 | 115 | 92 | 74 | 4,065 | 4,180 | 4,272 | 4,346 |
 | lo60 (P20) | .488 .477 .467 .459 | 171 | 122 | 98 | 80 | 4,072 | 4,194 | 4,292 | 4,372 |
 | lo50 (P25) | .492 .482 .473 .466 | 177 | 128 | 104 | 86 | 4,078 | 4,206 | 4,310 | 4,396 |
 | lo40 (P30) | .495 .486 .478 .472 | 183 | 134 | 112 | 94 | 4,084 | 4,218 | 4,330 | 4,424 |
 | lo30 (P35) | .498 .490 .483 .477 | 187 | 140 | 118 | 100 | 4,088 | 4,228 | 4,346 | 4,446 |
-| lo20 (P40) | .500 .493 .487 .481 | 192 | 143 | 124 | 106 | 4,093 | 4,236 | 4,360 | 4,466 |
+| lo20 (P40) | .499 .493 .487 .481 | 192 | 143 | 124 | 106 | 4,093 | 4,236 | 4,360 | 4,466 |
 | lo10 (P45) | .503 .497 .491 .486 | 196 | 149 | 130 | 112 | 4,097 | 4,246 | 4,376 | 4,488 |
-| **median** | **.505 .500 .495 .490** | **200** | **155** | **136** | **120** | **4,101** | **4,256** | **4,392** | **4,512** |
+| **median** | **.505 .500 .495 .490** | **202** | **155** | **136** | **120** | **4,103** | **4,258** | **4,394** | **4,514** |
 | hi10 (P55) | .508 .504 .500 .495 | 208 | 161 | 143 | 126 | 4,109 | 4,270 | 4,413 | 4,539 |
 | hi20 (P60) | .511 .508 .505 .500 | 212 | 168 | 149 | 135 | 4,113 | 4,281 | 4,430 | 4,565 |
 | hi30 (P65) | .514 .512 .510 .506 | 218 | 174 | 158 | 142 | 4,119 | 4,293 | 4,451 | 4,593 |
 | hi40 (P70) | .518 .517 .516 .512 | 225 | 181 | 168 | 151 | 4,126 | 4,307 | 4,475 | 4,626 |
-| hi50 (P75) | .521 .521 .521 .519 | 232 | 190 | 177 | 164 | 4,133 | 4,323 | 4,500 | 4,664 |
+| hi50 (P75) | .521 .521 .521 .520 | 232 | 190 | 177 | 164 | 4,133 | 4,323 | 4,500 | 4,664 |
 | hi60 (P80) | .525 .526 .527 .526 | 242 | 200 | 187 | 176 | 4,143 | 4,343 | 4,530 | 4,706 |
 | hi70 (P85) | .530 .532 .534 .535 | 249 | 210 | 203 | 193 | 4,150 | 4,360 | 4,563 | 4,756 |
 | hi80 (P90) | .537 .541 .545 .548 | 271 | 233 | 232 | 233 | 4,172 | 4,405 | 4,637 | 4,870 |
@@ -668,8 +668,14 @@ The ratio band is capped at **0.558**, just below this outbreak's own observed w
 **0.561** (week to 15 August), and floored at **0.432**, below its observed minimum of 0.469 — so the
 death band is anchored to the series' own realised range rather than to an external CFR prior. The
 empirical week-on-week log-SD of the ratio is 0.0696 (computed from the seven Saturday-week ratios
-0.561, 0.557, 0.510, 0.469, 0.503, 0.475, 0.511), and the band uses ~0.05 at +1, i.e. slightly tighter
-than the raw ratio volatility because part of that volatility is already carried by the case band.
+0.561, 0.557, 0.510, 0.469, 0.503, 0.475, 0.511: logs −0.578082, −0.585236, −0.673345, −0.757153,
+−0.687284, −0.744440, −0.671386; mean −0.670989; Σ squared deviations 0.029077; variance 0.004846),
+and the band uses ~0.05 at +1, i.e. slightly tighter than the raw ratio volatility because part of
+that volatility is already carried by the case band. The realised weekly *death* log-SD is 0.1420
+against the case 0.1303 (ratio 1.09), and the delivered death band at +1 is ~0.21 against the case
+0.16 (ratio 1.3) — wider than the empirical ratio, deliberately, because of intra-CTE deaths pending
+allocation and the lumpiness of post-mortem-swab batching (10 community deaths on 25 Sep, 34 on
+26 Sep).
 
 **How the width changes across horizons, and why.** On the **weekly-new increment** the 90 % width as
 a share of the median runs 275/400 = **68.8 %**, 285/310 = **91.9 %**, 350/275 = **127.3 %**,
@@ -692,10 +698,10 @@ fall and retrospective reconciliation is one-sided upward. On the *weekly-new* t
 ln(130/245) = −0.634 against ln(535/245) = +0.781.
 
 **Implied cumulative crude CFR at +4 by path:** 4269/8877 = **48.09 %**; 4396/9097 = **48.32 %**;
-4512/9297 = **48.53 %**; 4664/9532 = **48.93 %**; 5074/10192 = **49.78 %**. All within ±1.5 points of
+4514/9297 = **48.55 %**; 4664/9532 = **48.93 %**; 5074/10192 = **49.78 %**. All within ±1.5 points of
 the observed crude **48.36 %** and far below the resolved-case **65.33 %**.
 **Increment** CFRs over the four weeks: 368/810 = **45.4 %** (P05), 495/1,030 = **48.1 %** (P25),
-611/1,230 = **49.7 %** (P50), 763/1,465 = **52.1 %** (P75), 1,173/2,125 = **55.2 %** (P95). P05–P50
+613/1,230 = **49.8 %** (P50), 763/1,465 = **52.1 %** (P75), 1,173/2,125 = **55.2 %** (P95). P05–P50
 sit inside the in-repo historical BDBV **25–51 %** band; P75 and P95 sit above it, but **inside this
 outbreak's own observed weekly range** (0.469–0.561), which is the more binding comparator, and only
 the P95 figure exceeds the outbreak's own maximum — justified there by the assumed reallocation of
@@ -710,7 +716,7 @@ intra-CTE deaths pending allocation on top of post-mortem-enriched confirmation.
    geometric g moves **0.9386 → 0.890**.
 2. **A second falling week.** 596 → 472 → **395** on Saturday weeks; the rolling 7-day total is 33.8 %
    below its 12 September level. On the common horizon date of 11 October the case median moves
-   **8,622 → 8,777** and the death median **4,149 → 4,256** — both *higher* than last run's for the
+   **8,622 → 8,777** and the death median **4,149 → 4,258** — both *higher* than last run's for the
    same date, because the anchor advanced a week (+395 cases, +202 deaths) by more than the reduction
    in projected increments.
 3. **WHO external situation report 19 is new** (data as of 20 September): national −5.0 %, Ituri
@@ -723,7 +729,7 @@ intra-CTE deaths pending allocation on top of post-mortem-enriched confirmation.
    direction appears this week.
 5. **The death ratio moved into the median.** Observed same-window death:case rose 0.475 → **0.511**;
    the median ratio path rises from 0.475→0.468 to **0.505→0.490**, and the implied cumulative CFR now
-   drifts gently *up* (48.36 % → 48.52 %) rather than gently down.
+   drifts gently *up* (48.36 % → 48.55 %) rather than gently down.
 6. **The right-truncation adjustment was removed and reversed in sign of concern.** The anchor day is
    the week's highest (78 cases, 34 community deaths), a post-mortem-swab batching artifact.
 7. **Detection risks concentrated in North Kivu.** The Beni response-provider strike from 21 September,
@@ -787,7 +793,7 @@ intra-CTE deaths pending allocation on top of post-mortem-enriched confirmation.
 ## 7. Self-check
 
 * **Ordering** `lo90 ≤ lo80 ≤ … ≤ lo10 ≤ median ≤ hi10 ≤ … ≤ hi90` holds on all 16 rows, verified
-  column by column in §4h; all values are **non-negative integers**.
+  column by column against the tables in §4h; all values are **non-negative integers**.
 * **`new` covers the bridging interval at +1 (8 days, 27 Sep – 4 Oct) and 7 days at +2…+4**
   (5–11 Oct, 12–18 Oct, 19–25 Oct); `days_from_anchor` = 8 / 15 / 22 / 29 from 2026-09-26.
 * **Cumulative ≥ anchor everywhere** (minimum 8,372 ≥ 8,067 cases and 4,044 ≥ 3,901 deaths) and
@@ -795,11 +801,11 @@ intra-CTE deaths pending allocation on top of post-mortem-enriched confirmation.
   8,877; hi90 deaths 4,217 → 4,489 → 4,775 → 5,074).
 * **`+1` cumulative = anchor + `+1` new at every quantile.** Worked: 8067+305 = 8372; 8067+360 = 8427;
   8067+400 = 8467; 8067+445 = 8512; 8067+580 = 8647; 3901+143 = 4044; 3901+177 = 4078;
-  3901+200 = 4101; 3901+232 = 4133; 3901+316 = 4217. And `cumulative = anchor + Σ new` holds at every
+  3901+202 = 4103; 3901+232 = 4133; 3901+316 = 4217. And `cumulative = anchor + Σ new` holds at every
   quantile at every horizon: e.g. median cases 8067+400 = 8467, +310 = 8777, +275 = 9052, +245 = 9297;
   hi90 cases 8067+580 = 8647, +495 = 9142, +515 = 9657, +535 = 10192; lo90 deaths 3901+143 = 4044,
-  +96 = 4140, +73 = 4213, +56 = 4269; hi50 deaths 3901+232 = 4133, +190 = 4323, +177 = 4500,
-  +164 = 4664.
+  +96 = 4140, +73 = 4213, +56 = 4269; median deaths 3901+202 = 4103, +155 = 4258, +136 = 4394,
+  +120 = 4514; hi50 deaths 3901+232 = 4133, +190 = 4323, +177 = 4500, +164 = 4664.
 * **Interval widths increase with horizon.** Cases cumulative 90 % width **275 → 560 → 910 → 1,315**;
   50 % width **85 → 185 → 305 → 435**. Cases *new* 90 %: 275 → 285 → 350 → 405; 50 %: 85 → 100 →
   120 → 130. Deaths cumulative 90 %: **173 → 349 → 562 → 805**; 50 %: 55 → 117 → 190 → 268.
@@ -812,7 +818,7 @@ intra-CTE deaths pending allocation on top of post-mortem-enriched confirmation.
   minister's stated Rt of 0.9 (15 September, with the ministry reporting further decline on 27
   September), the bottom inside the 2007 Uganda BDBV post-intervention credible interval (0.17–1.15),
   the top below the IHR EC's earlier period-average 1.24 and far below R0 2.51. Implied cumulative
-  crude CFR at +4: 48.09 / 48.32 / 48.53 / 48.93 / 49.78 % against the observed 48.36 %.
+  crude CFR at +4: 48.09 / 48.32 / 48.55 / 48.93 / 49.78 % against the observed 48.36 %.
 * Every figure above traces to one of the files listed in §1; the daily chain, the provincial splits,
   the death splits and the laboratory positives are each reconciled to the unit in §1a; WHO report 19
   reconciles exactly with INSP on 20 September; four third-party reports reproduce four daily rows of
