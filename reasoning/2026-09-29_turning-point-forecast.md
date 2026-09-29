@@ -59,7 +59,7 @@ WHO's weekly "as of Sunday" series is used only against Sunday cumulatives; **no
 in the repository has a data date after 6 September**, so no institutional weekly source covers the anchor
 week — the corroboration for 20–26 September is INSP's own daily bulletins plus news reporting.
 Wire and ministry figures are *not* used for the series, but this week they **agree with it exactly** at their
-own data dates (§2, note 6), which is itself evidence.
+own data dates (§9), which is itself evidence.
 
 **Data-integrity notes for this run.**
 
@@ -725,11 +725,13 @@ Nothing is set at 0.00 or 1.00.
   (Mandima, Tshopo, Sud-Ubangi) open is exactly the shape that produces a long tail.
 - **North Kivu and Ituri have now swapped roles twice in three weeks.** Ituri +3.1 % then −18.8 %; North Kivu
   −50.6 % then −9.0 %. Provincial reads at this granularity are unstable, and the national aggregate is their
-  weighted sum on moving weights (Ituri's share of samples 54.5 % → 54.3 %; of cases 63.1 % → 61.3 %).
+  weighted sum on moving weights (Ituri's share of the two provinces' samples 54.5 % → 54.3 %; of national cases
+  63.1 % → 61.3 %).
 - **26 September is a one-day observation carrying a lot of weight in this file.** 78 cases, positivity 18.5 %,
   Mandima +177.8 %, 34 community deaths. It could be a genuine focus expansion, a clearance of a few days'
-  samples, or day-of-week noise (Saturdays in this series have run 70, 58, 72, 82, 76 recently). I have priced
-  it into the shock hazard rather than into the drift.
+  samples, or day-of-week noise — **Saturdays in this series have run 56 (22 Aug), 96 (29 Aug), 82 (5 Sep),
+  87 (12 Sep), 58 (19 Sep) and now 78**, so 78 is squarely inside the Saturday range and is *not* by itself
+  anomalous. I have priced it into the discrete shock hazard rather than into the drift.
 - **Death ascertainment is deteriorating in Ituri's burial pipeline while the death count falls** — 62.9 %
   post-mortem-derived, 18.3 % of bodies unswabbed on 22 September, 25 swab failures on 23 September. A fall in
   *reported* deaths remains a movement in an unknown fraction of an unknown total; the IHR EC has put the true
@@ -737,10 +739,11 @@ Nothing is set at 0.00 or 1.00.
 - **No in-repo institutional source has assessed anything after 6 September.** The newest WHO external
   situation report and the newest genomic collection date both stop there. Everything after is INSP's daily
   bulletins plus news reporting graded medium confidence. The one strong corroboration is that four independent
-  late-September wire and ministry tallies (7 773/3 759; 7 890/3 799; 7 946/3 833; **8 067/3 901 at 26 Sep**)
-  all match the INSP series exactly at their own data dates — a marked improvement on last week, when the same
-  exercise produced mutually inconsistent pairs. (The PM's UNGA remark of "more than 3 300 deaths" on
-  23 September is ~500 below the series; it is a speech, not a surveillance figure, and is not used.)
+  late-September wire and ministry tallies (7 773/3 759; 7 890/3 799 at 23 Sep; 7 946/3 833 at 24 Sep;
+  **8 067/3 901 at 26 Sep**) all match the INSP series exactly at their own data dates — a marked improvement on
+  last week, when the same exercise produced mutually inconsistent pairs. (The PM's UNGA remark of "more than
+  3 300 deaths" on 23 September is ~500 below the series; it is a speech, not a surveillance figure, and is not
+  used.)
 - **My +4 horizon exceeds the defensible range identified in-repo.** The 30 July forecast-evaluation preprint
   concludes 21 days, not 28, is the longest routine operational horizon supportable by this outbreak's history,
   and separately shows official-trend extrapolation degrading sharply at phase transitions — which is exactly
