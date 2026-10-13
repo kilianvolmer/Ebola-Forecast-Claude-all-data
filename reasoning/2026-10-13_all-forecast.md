@@ -257,7 +257,7 @@ Adopted notification factor **0.755 (cases)** — up from 0.745, because contact
 Medians as derived in §3.2–3.3. Intervals band the **weekly increment**; cumulative columns are the running sums of the weekly interval columns (comonotone, i.e. the same-quantile path, which is the right assumption because growth-rate error is persistent). This makes `+1` cumulative = anchor + `+1` new at **every** quantile, and guarantees cumulative ≥ anchor and non-decreasing across horizons.
 
 **Interval width and its shape across horizons.** The empirical sd of the log weekly case ratio over the eighteen clean observed ratios from week 24 (1.127, 0.930, 1.079, 1.224, 1.069, 1.357, 1.233, 0.952, 1.072, 1.105, 0.880, 0.917, 1.136, 0.976, 0.830, 0.806, **1.2715**, **0.87885**) is recomputed by hand from last run's 17-value statistics by removing the estimated ln(1.172) and adding the realized ln(1.2715) and ln(0.87885):
-Σx = 0.663434 − 0.158694 + 0.240197 − 0.129119 = **0.615818**; Σx² = 0.375037 − 0.025184 + 0.057695 + 0.016672 = **0.424220**; n = 18; x̄ = 0.0342121; Σ(x−x̄)² = 0.424220 − 18 × 0.00117047 = 0.349…
+Σx = 0.663434 − 0.158694 + 0.240197 − 0.129119 = **0.615818**; Σx² = 0.375037 − 0.025184 + 0.057695 + 0.016672 = **0.424220**; n = 18; x̄ = 0.0342121; Σ(x−x̄)² = 0.424220 − 18 × 0.00117047 = 0.403…
 precisely 0.424220 − 0.021069 = **0.403151**; s² = 0.403151/17 = 0.0237148; **s = 0.1540**.
 A naive one-week 90 % band would be ×/÷ exp(1.645 × 0.1540) = ×/÷ **1.288**.
 
