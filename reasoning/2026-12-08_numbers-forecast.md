@@ -9,16 +9,16 @@ No `prior_forecasts/` mount this run, per the runtime contract.
 **Headline — cases turned down on a flat testing denominator, and deaths stepped up at the same
 time.** On Saturday-ending weeks confirmed cases went **445 → 497 → 440** while confirmed deaths went
 **242 → 246 → 276**. The case fall is *not* a testing artefact: samples analysed were essentially
-unchanged (3,560 → 3,608, +1.3 %/day) while national positivity fell **13.96 % → 12.20 %**. The death
+unchanged (3,560 → 3,608, +1.3 %) while national positivity fell **13.96 % → 12.20 %**. The death
 rise is *not* a one-day spike: daily confirmed deaths ran **40, 40, 47, 49, 31, 43** on 30 Nov – 5 Dec
-(41.7/day) against 35.1/day the week before, six consecutive elevated days. The same-window
+(41.7/day) against 35.1/day the week before — six consecutive elevated days. The same-window
 death:case ratio jumped to **0.627**, the highest of the ten Saturday blocks on record here.
 I therefore **cut the case level 474 → 452/week**, **turn the four-week geometric weekly factor from
 0.989 to 0.971** (a gentle fade, not a collapse), and **raise the death-ratio path from 0.519→0.522
 to 0.600→0.582**, the largest single revision in this series. Widths are **slightly wider** than last
 run because the +1 bridge is 8 days with two Sundays, the +4 window straddles Christmas and New Year,
 ensemble dispersion rose, and a documented ascertainment swing (Ituri post-mortem swabbing 11 → 48
-bodies/day in two days) sits inside the data.
+bodies/day in two days) sits inside the anchor week.
 
 **Basis:** reported **laboratory-confirmed** cases and **confirmed** deaths only
 (`national_cumulative_confirmed_cases`, `national_cumulative_confirmed_deaths`). Suspected/probable
@@ -38,7 +38,7 @@ change, of spillover, or of under-ascertainment.
 | `data/processed/DRC_numerical_data_daily.csv` | DRC daily cumulative confirmed cases / deaths / recoveries / suspected-in-isolation, now to **2026-12-05**. New rows since last run: 11-30 **12426/6122/3451/1197**, 12-01 **12484/6162/3474/1244**, 12-02 **12550/6209/3512/1194**, 12-03 **12617/6258/3543/1117**, 12-04 **12668/6289/3565/1074**, 12-05 **12758/6332/3596/1019**. No blank cells, no negative daily step, **no retrospective revision of any earlier cell** (11-29 still 12366/6082, as last run) |
 | `data/processed/DRC_numerical_data_daily_metadata.json` | Provenance (INSP sitreps via the INRB-UMIE/BDBV2026-Data GitHub CSVs). GitHub CSV `latest_date` **2026-12-05**, `latest_value` **12758 cases / 6332 deaths / 3596 recoveries / 1019 suspected in isolation**. `insp_fallback` **2026-12-05** = SitRep **N°205** (`SitRep_N205_05-12-2026_corrige_VF.pdf`), `values: {}` (grid indicators found for all four confirmed/recovered/isolation columns), `downloaded_report: false`. **No new `github_parser_conflicts`** — the last logged conflict is still 2026-11-06, now 29 days clean. Suspected series frozen at 2026-08-04 / 2026-07-11 |
 | `data/spread-summaries/spread_summary.json` | Day-by-day INSP narrative to **2026-12-05** (`last_confirmed_case_date 2026-12-05`, status `active`). National new confirmed cases and deaths with community/treatment-centre splits and provincial splits for every day 30 Nov – 5 Dec (§1a(i)–(iii)). **No new health zone entered in the window** — the count holds at **69 of 178 (38.8 %)** across eight provinces and 249 of 3,104 health areas (8.0 %). Anchor-day detail (5 Dec): 90 new confirmed cases, 43 confirmed deaths (30 community + 13 in treatment centres), Ituri (43), Nord-Kivu (42), Haut-Uélé (4), Tshopo (1), "a 76.5 % increase on the previous day", cumulative **12,758 / 6,332**, CFR 49.6 %, 443 samples analysed with 90 positives (20.3 %). Provincial cumulatives at the anchor: **Ituri 8,420 / 3,994** (CFR 47.4 %), **North Kivu 3,593 / 2,042** (CFR 56.8 %), **Haut-Uélé 597 / 251** (CFR 42.0 %). Zone detail on 5 Dec: Ituri's 43 in Mangala (14), Bunia (8), Mandima (8), Rwampara (7), Nizi (3), Mambasa (2), Mongbwalu (1); North Kivu's 42 in Beni (20), Mutwanga (10), Oicha (4), Musienene (3), Kalunguta (2), Mabalako (2), Kyondo (1). Ituri still carries **493 confirmed deaths still to be allocated by health zone** — a classification backlog already inside the national totals |
-| `data/npi-summaries/npi_summary.json` | **National samples analysed with positives, by day**: 30 Nov **514/60**, 1 Dec **543/58 (10.7 %)**, 2 Dec **567/66 (11.6 %)**, 3 Dec **491/67 (13.6 %)**, 4 Dec **631/51 (8.1 %)**, 5 Dec **443/90 (20.3 %)**. Alerts in the seven provinces transmitting data: 5,347 (1 Dec), 5,728 (2), 4,487 (3), 5,651 (4), 4,625 (5), all 100 % verified, 433–567 validated as suspected cases (9.4–10 %). Contact follow-up **81.2 % (1 Dec) → 80.3 % (2) → 82.6 % (3) → 82.4 % (4) → 81.0 % (5)**, on a shrinking denominator (37,217 → 31,721 → 28,319 contacts) and with **only four provinces reporting contacts on 5 December**; Ituri's contacts under follow-up collapse **15,231 → 9,252 → 6,756** while its *rate* rises 90.6 → 92.0 → 93.3 %; North Kivu holds 18,022 → 18,872 → 18,740 at 75.6–77.7 %. Burials: Ituri 82 alerts / 47 of 76 eligible burials / **11 bodies swabbed** / 19 failures (23 %) on 3 Dec, against 70 alerts / 45 burials (64 %) / **48 bodies swabbed** / 13 failures (19 %) on 5 Dec; North Kivu 80 alerts and 74 burials (92.5 %) on 3 Dec, 88 alerts and 67 burials on 4 Dec, **88 alerts plus 86 postponed from the previous day with 80 burials and 87 postponed again** on 5 Dec; 58 bodies swabbed in North Kivu on 1 Dec. Patients in isolation or treatment: **1,244 (1 Dec)**, 1,194 (2 Dec); North Kivu 718 → 698 → 675 (69 % occupancy) → 629 → **613 (63 %)**; Ituri 303 → 310 → **312 (29 % occupancy, 111 confirmed of 312)**. Decontamination rings opened in North Kivu fall **81.5 % (3 Dec) → 72.7 % (5 Dec) with important gaps at Katwa, Beni, Oicha, Mabalako and Mutwanga** |
+| `data/npi-summaries/npi_summary.json` | **National samples analysed with positives, by day**: 30 Nov **514/60**, 1 Dec **543/58 (10.7 %)**, 2 Dec **567/66 (11.6 %)**, 3 Dec **491/67 (13.6 %)**, 4 Dec **631/51 (8.1 %)**, 5 Dec **443/90 (20.3 %)**. Alerts in the seven provinces transmitting data: 5,347 (1 Dec), 5,728 (2), 4,487 (3), 5,651 (4), 4,625 (5), all 100 % verified, 433–567 validated as suspected cases (9.4–10 %). Contact follow-up **81.2 % (1 Dec) → 80.3 % (2) → 82.6 % (3) → 82.4 % (4) → 81.0 % (5)**, on a shrinking denominator (37,217 → 31,721 → 28,319 contacts) and with **only four provinces reporting contacts on 5 December**; Ituri's contacts under follow-up collapse **15,231 → 9,252 → 6,756** while its *rate* rises 90.6 → 92.0 → 93.3 %; North Kivu holds 18,022 → 18,872 → 18,740 at 75.6–77.7 %. Burials: Ituri 82 alerts / 47 of 76 eligible burials / **11 bodies swabbed** / 19 failures (23 %) on 3 Dec, against 70 alerts / 45 burials (64 %) / **48 bodies swabbed** / 13 failures (19 %) on 5 Dec; North Kivu 80 alerts and 74 burials (92.5 %) on 3 Dec, 88 alerts and 67 burials on 4 Dec, **88 alerts plus 86 postponed from the previous day, 80 burials and 87 postponed again** on 5 Dec; 58 bodies swabbed in North Kivu on 1 Dec. Patients in isolation or treatment: **1,244 (1 Dec)**, 1,194 (2 Dec); North Kivu 718 → 698 → 675 (69 % occupancy) → 629 → **613 (63 %)**; Ituri 303 → 310 → **312 (29 % occupancy, 111 confirmed of 312)**. Decontamination rings opened in North Kivu fall **81.5 % (3 Dec) → 72.7 % (5 Dec), with important gaps at Katwa, Beni, Oicha, Mabalako and Mutwanga** |
 | `data/context-summaries/context_summary.json` | North Kivu's provincial case fatality printed at **56.6 %, 56.8 %, 57.0 %, 56.9 %, 56.8 %** on 1–5 December against a national 49.4–49.6 % and an Ituri 47.3–47.4 %, with INSP stating explicitly each day that the province is above the national average. Point-of-entry reporting completeness varies 56–82 % by province; Sud-Ubangi and Bas-Uélé contact indicators carried as "not available" throughout. **Delays in paying front-line providers' September and October bonuses are causing general demotivation, with industrial action again interrupting operations**; two treating physicians arbitrarily arrested in the Lubunga health zone; persistent security threats to health providers on certain axes, notably around Butembo; an armed incursion in Ango health zone (Bas-Uélé) on 1–2 December. Health-worker infections: none of 32 cases on 2 Dec, one among the cases of 4 Dec, one at Beni among the 30 cases reported on 5 Dec |
 | `data/pharma-summaries/pharma_summary.json` | **The North Kivu vaccination round is finished, not accelerating.** Cumulative vaccinated **6,794 (28 Nov) → 6,901 (30 Nov) → 6,976 (1 Dec) → 7,495 (3 Dec)** against **7,500 doses received**, i.e. 213 doses left on 2 December of which 163 reserved for a study; no further North Kivu vaccination line is reported for 4–5 December. 6,438 front-line providers and 1,057 contacts (438 high-risk) vaccinated. Haut-Uélé **6,099 vaccinated of 6,100 doses received, none remaining (87 % coverage of 7,011 pre-registered)**, with **a new stock of 4,000 doses arriving at Durba on 5 December** allowing vaccination to restart. Tshopo 15,617 vaccinated. Case-management throughput in North Kivu: admissions/exits 153/117 (1 Dec), 117/137 (2), 73/99 (3), 115/157 (4), 79 admissions on 5 Dec. A therapeutic platform trial for confirmed Bundibugyo disease continues at scale in Tshopo and elsewhere (population-level service statement only; no protocol, product-handling, dosing or regimen detail is used, restated or reconstructed anywhere in this file) |
 | `data/web_research/{other_findings,effectiveness,acceptance,flexible}_summary.json` | Refreshed this run (newest `date_published` **2026-12-08**). Material used: (a) **Two drivers working for a company contracted to transport Ebola-response supplies were killed in an armed attack on the night of 5–6 December**, announced by the WHO Director-General on 6 December and condemned by INSP on 8 December. (b) The same **WHO Director-General post of 6 December** states that fighting is disrupting the response in Ituri, Haut-Uélé and North Kivu; that attacks at Cantine three weeks earlier killed 94 people and displaced 34,000 including five confirmed patients and more than 1,000 high-risk contacts (about 80 % since returned); that **fresh clashes displaced another 74,000 in North Kivu and 40,000 in Ituri**; that contact tracing, patient care, decontamination and safe burials are being disrupted; that **WHO evacuated or moved 31 staff cut off from seven Ituri health zones**, with further evacuations at Wamba and Uvira; and that containing this strain will be "nearly impossible" if the violence continues. It also claims North Kivu is "the epicentre reporting over 95 percent of new cases" — **this disagrees sharply with the series** (§1a(vii)(a)). (c) **Bloomberg (7 December) headlines "Ebola deaths reach three-month high"**, corroborating the death step-up, and reproduces **12,668 / 6,289 across 69 health zones in eight provinces** from "the situation report published on the Saturday". (d) **Africa CDC briefing of 3 December** (via KT Press, 6 Dec): about **200,000 contacts identified against roughly 750,000 expected on a 60-contacts-per-case planning assumption (27 %)**, and **only 11 % of newly detected cases came from people already on contact lists**. (e) **RFI (8 December)**: health-ministry figures that **18 of the 69 affected health zones have recorded no new case for 42 days**, one more than the 17 reported previously. (f) **Nigeria declared itself Ebola-free on 7 December**, 42 days after its only confirmed patient was evacuated (no DRC in-country effect; spillover is a different forecast). (g) **epiforecasts BVDOutbreakSize development build retrieved 8 December, data to 4 December**: latest reproduction number **0.98–1.12 (30 % CrI), 0.77–1.48 (90 %)** — back up to straddle one after the 24 November cut had put it almost entirely below one; latest growth rate **−0.002 to +0.009/day (30 %), −0.019 to +0.031 (90 %)**; cumulative infections 24,565–29,106 (30 %), stated as roughly 1.5–3.0× the 12,668 confirmed; CFR 0.49–0.54 (30 %). Its **health-zone forecast for the week to 11 December puts Beni at about 147 new confirmed cases (90 %: 80–240), far above the previous week's 81**, then Bunia ~43 and Mandima ~32; estimates are flagged provisional on convergence grounds. (h) Standing context retained: historical BDBV CFR **25–51 %**; US CDC **R0 2.51** and **average interval between cases 10–16 days**; 2007 Uganda BDBV Rt **1.55 (1.02–2.36)** pre-control, **0.50 (0.17–1.15)** post; Africa CDC ~3× under-ascertainment (IHR EC 3–4×); a large minority to a majority of confirmed deaths still occur outside treatment centres |
@@ -124,7 +124,7 @@ observed range, not the middle. More importantly its **national** latest growth 
 −0.002 to +0.009/day → weekly 0.986–1.065) is *above* my central weekly factor of 0.984. I keep my
 factor below theirs because their cut-off (4 Dec) excludes the Saturday-week completion and because
 my ensemble of eleven in-repo estimators centres at 0.986–0.992; but their estimate is why I do not
-project a steeper fade, and my +1 sits inside their 90 % band throughout.
+project a steeper fade, and my path sits inside their 90 % band throughout.
 (c) **Africa CDC (3 Dec)** says only ~27 % of expected contacts have been identified and only 11 % of
 new cases came from existing contact lists. That is an under-ascertainment statement about the true
 epidemic, not about the reported series I forecast; it enters only as width and as support for the
@@ -152,8 +152,8 @@ gives a reconstructed 7-day window of ≈ **450 cases** and ≈ **279 deaths**.
 
 | Quantity (6 Dec, 7 d) | Prior median | lo50–hi50 | lo90–hi90 | **Observed (6 d)** | **Reconstructed (7 d)** | Verdict |
 |---|---|---|---|---|---|---|
-| DRC cases new | **490** | 440–546 | 377–638 | **392** | **≈ 450** | **8.2 % low**; realisation at the prior's **≈ P31** |
-| DRC deaths new | **254** | 221–293 | 180–367 | **250** | **≈ 279** | **9.8 % high**; realisation at the prior's **≈ P71** |
+| DRC cases new | **490** | 440–546 | 377–638 | **392** | **≈ 450** | **8.2 % low**; realisation at the prior's **≈ P30** |
+| DRC deaths new | **254** | 221–293 | 180–367 | **250** | **≈ 279** | **9.8 % high**; realisation at the prior's **≈ P67** |
 
 Worked percentile arithmetic on the reconstruction. **Cases:** 450/490 = 0.918367; ln = −0.085158;
 divided by the prior's +1 exponent 0.160 gives **z = −0.5322** → Φ ≈ **0.297**. **Deaths:**
@@ -196,8 +196,8 @@ The dominant failure mode is unchanged: **believing the most recent window's dir
 believed the up-direction (442 → 454 → 480 on a falling denominator) and the series promptly fell
 11.5 %. The symmetric error available to me now is to believe the down-direction and set a steep
 fade. **I refuse to over-rotate**: I put the median between the newest raw ratio (0.885) and the
-longer-window fits (ten-week 0.997, 28-day 0.986, 14-day 1.020), and I keep it above the newest
-structural build, which is why the +1 factor is **0.984** and not 0.90.
+longer-window fits (ten-week 0.997, 28-day 0.986, 14-day 1.020), which is why the +1 factor is
+**0.984** and not 0.90.
 
 ### 2c. Four changes made as a result
 
@@ -327,8 +327,8 @@ Positivity fell 12.6 %.** This is the exact mirror of last week (denominator −
 +22 %) and it is the single most important fact in this run: **the fall cannot be a testing
 contraction artefact**.
 
-**Using the printed daily positivities instead** (a constant-denominator proxy that is robust to
-which laboratories transmitted): block C 11.4, 12.4, 10.7, 11.6, 13.6, 8.1, 20.3 → sum 88.1, mean
+**Using the printed daily positivities instead** (a constant-denominator proxy robust to which
+laboratories transmitted): block C 11.4, 12.4, 10.7, 11.6, 13.6, 8.1, 20.3 → sum 88.1, mean
 **12.586 %**; block B 17.1, 13.6, 12.4, 13.5, 10.9, 12.1, 11.7 → sum 91.3, mean **13.043 %**; ratio
 **0.9650**. The pooled estimator (0.8735) and the printed-mean estimator (0.9650) bracket the truth;
 **both are below 1**, which is what matters for the sign. I carry both in the ensemble.
@@ -337,16 +337,16 @@ which laboratories transmitted): block C 11.4, 12.4, 10.7, 11.6, 13.6, 8.1, 20.3
 projecting −12 %/week, for five reasons tied to in-repo text. (i) The 5 December reading alone
 (90 cases at 20.3 % positivity on a day Ituri's post-mortem swabbing went 11 → 48 bodies) contributes
 a fifth of the block and is an ascertainment event, not a transmission reading — remove it and the
-block would be weaker still, so the *fall* is if anything understated, but a repeat swabbing surge at
-+1 would push the reported count back up. (ii) The denominator is still "the laboratories
-transmitting their data", and the contact tables dropped from five provinces to four on 5 December.
-(iii) The **epiforecasts model fitted to data through 4 December puts the latest growth rate at
-−0.002 to +0.009/day (30 % CrI), i.e. a weekly factor of 0.986–1.065, above my central value**, and
-nearly doubles its Beni forecast. (iv) The security collapse described in §1 (74,000 + 40,000 newly
-displaced, 31 WHO staff moved out of seven Ituri health zones, two response drivers killed on 5–6
-December, response-worker pay arrears and industrial action) suppresses detection now and seeds
-untraced chains that surface later — it moves counts in **both** directions at different lags.
-(v) The §2b record forbids taking any single window at face value, in either direction.
+underlying fall is larger still, but a repeat swabbing surge at +1 would push the *reported* count
+back up. (ii) The denominator is still "the laboratories transmitting their data", and the contact
+tables dropped from five provinces to four on 5 December. (iii) The **epiforecasts model fitted to
+data through 4 December puts the latest growth rate at −0.002 to +0.009/day (30 % CrI), i.e. a weekly
+factor of 0.986–1.065, above my central value**, and nearly doubles its Beni forecast. (iv) The
+security collapse described in §1 (74,000 + 40,000 newly displaced, 31 WHO staff moved out of seven
+Ituri health zones, two response-supply drivers killed on 5–6 December, pay arrears and industrial
+action) suppresses detection now and seeds untraced chains that surface later — it moves counts in
+**both** directions at different lags. (v) The §2b record forbids taking any single window at face
+value, in either direction.
 
 **Counter-evidence that stops me projecting a plateau or a turn up at +1.**
 1. The weekly total fell 11.5 % on a **flat** denominator, with positivity down 12.6 %.
@@ -357,8 +357,8 @@ untraced chains that surface later — it moves counts in **both** directions at
 4. North Kivu's weekly ratio hit exactly **1.000** after two growth weeks, its census fell 718 → 613
    and its ring-decontamination coverage fell 81.5 % → 72.7 %; the 26 November province-wide ban on
    wakes, requiem masses and memorial services (burials via dignified-burial teams, ≤20 family
-   members) was by +1 two to three weeks old — the right lag for a measure of that kind at the US
-   CDC-cited average interval between cases of 10–16 days.
+   members) was by +1 two to three weeks old — the right lag at the US CDC-cited average interval
+   between cases of 10–16 days.
 5. **18 of the 69 affected health zones have now recorded no new case for 42 days** (RFI, 8 Dec), one
    more than the previous count.
 6. The North Kivu and Haut-Uélé vaccination rounds reached completion on their dose allocations
@@ -496,15 +496,15 @@ Four-week geometric from this build: 391.67/440 = 0.890159; ln = −0.116350; /4
 b₀ = 452 rather than to the observed 440.
 
 **The judgment calls, named.**
-* **+1 set to 0.984, well above the newest raw ratio of 0.885 and above the province build's 0.9837
-  only by rounding.** *For a lower factor:* the count fell 11.5 % on a flat denominator; the
-  Monday–Saturday like-for-like is 0.907; Ituri is fading on four indicators at once; the small
-  provinces collapsed. *For a higher factor:* the ten-week log-linear fit is 0.997 and the 14-day
-  block ratio is 1.020; the epiforecasts model fitted to 4 December data puts the weekly factor at
-  0.986–1.065 (30 % CrI) and nearly doubles its Beni forecast to ~147; North Kivu is flat, not
-  falling, and still supplies 57.5 % of the flow; a visible pipeline of unswabbed bodies and
-  postponed burial alerts can convert into reported confirmations; the §2b record shows I was 14 %
-  wrong last week by believing exactly this kind of one-week signal. **I take the ensemble median.**
+* **+1 set to 0.984, well above the newest raw ratio of 0.885.** *For a lower factor:* the count fell
+  11.5 % on a flat denominator; the Monday–Saturday like-for-like is 0.907; Ituri is fading on four
+  indicators at once; the small provinces collapsed. *For a higher factor:* the ten-week log-linear
+  fit is 0.997 and the 14-day block ratio is 1.020; the epiforecasts model fitted to 4 December data
+  puts the weekly factor at 0.986–1.065 (30 % CrI) and nearly doubles its Beni forecast to ~147;
+  North Kivu is flat, not falling, and still supplies 57.5 % of the flow; a visible pipeline of
+  unswabbed bodies and postponed burial alerts can convert into reported confirmations; the §2b
+  record shows I was 14 % wrong last week by believing exactly this kind of one-week signal.
+  **I take the ensemble median.**
 * **+2 to +4 at 0.973, 0.967, 0.961 — a gentle, compounding fade with dated causes, not
   extrapolation.** The causes are the **26 November North Kivu wake-and-funeral ban** (province-wide,
   on 57.5 % of national flow, reissued with an enforcement instruction on 28 November, with the right
@@ -527,21 +527,23 @@ b₀ = 452 rather than to the observed 440.
 (a) Implied Rt with the US CDC-cited **average interval between cases of 10–16 days** (mid-point
 13 d), Rt = f^(13/7) = f^1.857: at +1 the factor 0.984 → Rt = e^(−0.016129 × 1.857) = **0.9705**; on
 the four-week geometric 0.97121 → Rt = e^(−0.029211 × 1.857) = **0.9472**. The median therefore sits
-**just below 1 throughout**, inside the epiforecasts 30 % interval's lower half (0.98–1.12) and well
+**just below 1 throughout**, at the bottom of the epiforecasts 30 % interval (0.98–1.12) and well
 inside its 90 % interval (0.77–1.48), and far below the US CDC R0 of 2.51.
-(b) **P05 implies Rt ≈ 0.75** (four-week weekly factor (226/452)^(1/4): 226/452 = 0.500000,
-ln = −0.693147, /4 = −0.173287 → 0.84083; Rt = e^(−0.173287 × 1.857) = **0.7252**), close to the 2007
-Uganda BDBV post-intervention point estimate (0.50, CI 0.17–1.15); **P95 implies Rt ≈ 1.26**
-((715/452)^(1/4): 715/452 = 1.581858, ln = 0.458601, /4 = 0.114650 → 1.12148; Rt =
-e^(0.114650 × 1.857) = **1.2381**), inside the 2007 pre-control interval (1.55, 1.02–2.36) and below
-its point estimate. P25 ≈ **0.88**, P75 ≈ **1.08**.
+(b) Tail Rt, computed from the **published integers** at +4 relative to b₀ = 452 via
+g = (new₊₄/452)^(1/4) and Rt = g^1.857:
+**P05** 226/452 = 0.500000, ln = −0.693147, /4 = −0.173287 → g = **0.8408**, Rt =
+e^(−0.173287 × 1.857) = **0.725** — close to the 2007 Uganda BDBV post-intervention point estimate
+(0.50, CI 0.17–1.15);
+**P25** 318/452 = 0.703540, ln = −0.351623, /4 = −0.087906 → g = **0.9158**, Rt = **0.849**;
+**P75** 509/452 = 1.126106, ln = 0.118777, /4 = 0.029694 → g = **1.0301**, Rt = **1.057**;
+**P95** 715/452 = 1.581858, ln = 0.458601, /4 = 0.114650 → g = **1.1215**, Rt = **1.237** — inside
+the 2007 pre-control interval (1.55, 1.02–2.36) and below its point estimate.
 (c) Throughput: the median +1 of 503/8 days = 62.9/day at the base block's 515.4 samples/day implies
 **12.2 %** positivity — exactly the observed block-C figure. The **P95 at +4 of 715/week = 102.1/day**
 implies ~19.8 % at the base block's volume, below the 20.3 % recorded on 5 December, so the top of
 the band is attainable without a record positivity. The **P05 at +4 of 226/week = 32.3/day** implies
 ~6.3 %, above the 5.7 % recorded on 19 November, so the bottom is attainable at current volume too.
-Both tails are physically reachable at the current testing level — a check last run's band only
-passed at one end.
+Both tails are physically reachable at the current testing level.
 (d) At Africa CDC's ~3× under-ascertainment (IHR EC 3–4×) the +4 median cumulative maps to
 **≈ 43,500 true cases** (43,500–58,100); epiforecasts' own 30 % interval at its 4 December cut was
 24,565–29,106 against 12,668 confirmed, i.e. **1.9–2.3×**. Context only; this forecast is of reported
@@ -561,22 +563,22 @@ Crude cumulative CFR: 49.066 % (22 Nov) → 49.183 % (29 Nov) → **49.631 % (5 
 in six days**, against ~+0.12/week over the preceding month.
 Resolved-case CFR: 6332/(6332+3596) = 6332/9928 = **63.78 %**, down slightly from 64.00 %.
 Recoveries 3,421 → **3,596** in six days = **29.2/day**, up from 20.1/day — the recovery rate
-accelerated at the same time as deaths, which is consistent with a cohort of mid-November cases
-resolving in both directions.
+accelerated at the same time as deaths, consistent with a cohort of mid-November cases resolving in
+both directions.
 
 **Is the death step-up a spike or a level shift?** Daily confirmed deaths on 30 Nov – 5 Dec are
 **40, 40, 47, 49, 31, 43** — six consecutive days averaging **41.67/day** against **35.14/day** over
 22–28 November and **34.57/day** over 15–21 November. Under Poisson counting noise at 35.1/day the
 standard deviation of a six-day mean is √(6×35.1)/6 = **2.42/day**, so a 6.5/day excess is a **2.7σ**
-move sustained over six independent days, not a spike. The daily maximum (49) is only 1.18× the
-window mean. **Bloomberg (7 December) independently headlines "Ebola deaths reach three-month
-high."** I treat this as a genuine level shift and revise accordingly.
+move sustained over six days, not a spike. The daily maximum (49) is only 1.18× the window mean.
+**Bloomberg (7 December) independently headlines "Ebola deaths reach three-month high."** I treat
+this as a genuine level shift and revise accordingly.
 
 **The provincial decomposition of the ratio.** Over block C: Ituri 99/171 = **0.5789**; North Kivu
 168/253 = **0.6640**; others 3/16 = **0.1875** (base far too thin to carry). Over block B: Ituri
 91/197 = **0.4619**; North Kivu 145/253 = **0.5731**; others 10/47 = **0.2128**. Check at block-C
 shares: 0.388636 × 0.5789 + 0.575000 × 0.6640 + 0.036364 × 0.1875 = 0.224982 + 0.381800 + 0.006818 =
-**0.61360** against the realised **0.62727** — the residual is the small-province rounding.
+**0.61360** against the realised **0.62727** — the residual is small-province rounding.
 **Mix versus level:** holding each province at its block-B ratio and re-weighting to block-C shares
 gives 0.388636 × 0.4619 + 0.575 × 0.5731 + 0.036364 × 0.2128 = 0.179511 + 0.329533 + 0.007738 =
 **0.51678**. So of the move from 0.4950 to 0.6273, **only about +0.022 is the mix shift toward North
@@ -591,8 +593,8 @@ simultaneous in both provinces (Ituri 0.462 → 0.579, North Kivu 0.573 → 0.66
   against ~0.055. **A large part of the 0.627 is simply a declining denominator.**
 * **Post-mortem ascertainment improved sharply.** Ituri swabbed **48 bodies on 5 December against 11
   on 3 December**; North Kivu swabbed 58 on 1 December and carried out 80 dignified burials on
-  5 December. Each positive post-mortem swab adds one confirmed case *and* one confirmed death, which
-  drags the ratio toward 1.
+  5 December. Each positive post-mortem swab adds one confirmed case *and* one confirmed death,
+  dragging the ratio toward 1.
 * **Access to care degraded.** Ituri's bed occupancy is 29 % with only 111 confirmed patients of 312;
   114,000 people were newly displaced; 31 WHO staff were moved out of seven Ituri health zones; and
   Africa CDC reports only 11 % of new cases coming from existing contact lists. Late detection and
@@ -658,11 +660,11 @@ cases, because **~63 % of confirmed deaths in this series are community deaths c
 (158 of 250 over the six new days; 172 of 276 over block C), for which the lag between case
 confirmation and death confirmation is **zero by construction** — the swab creates both records on
 the same day. The remaining ~37 % carry a real lag; on a curve moving at ~3 %/week that biases the
-same-window ratio by ~0.37 × 3 % ≈ 1.1 % of the ratio (~±0.007), which is of the same size as the
+same-window ratio by ~0.37 × 3 % ≈ 1.1 % of the ratio (~±0.007), which is the same size as the
 0.006/week drift I apply. I record the lagged estimator explicitly above so a reader can see the
-alternative: it would give ~0.555 × 440 = **244/week** at +1 (i.e. ~279 over the 8-day window),
-about 5 % below my median. **That alternative sits at roughly the 45th percentile of my +1 death
-distribution**, so the two models are not far apart inside the band.
+alternative: it would give ~0.555 × 440 = **244/week** at +1 (≈ 270 over the 8-day window with the
+0.744 Sunday weight), about 8 % below my median — roughly the **42nd percentile** of my +1 death
+distribution, so the two models are not far apart inside the band.
 
 *Where the data were too thin:* the small provinces' block-C total is **16 cases and 3 deaths**, so
 their 0.1875 ratio is a rounding artefact and is not extrapolated as such (it is damped to 1.30 in
@@ -743,26 +745,22 @@ the narrative on all six days; the provincial splits and provincial cumulatives 
 directions; there is **no new parser conflict since 2026-11-06** (29 days clean); and **three
 independent outlets reproduce three different CSV rows exactly** (§1a(vi)).
 
-A one-week 50 % interval at +1 is ×e^(±0.6745 × 0.165) = ×0.8947 to ×1.1177 and a 90 % interval
+A 50 % interval at +1 is ×e^(±0.6745 × 0.165) = ×0.8947 to ×1.1177 and a 90 % interval
 ×e^(±1.645 × 0.165) = ×0.7623 to ×1.3118; on a +1 median of 503 that is **450–563 (50 %)** and
 **384–660 (90 %)**. Note that the 25th percentile of 450 over 8 days is 56.3/day — i.e. "the fall
 continues at the realised 0.885 rate" sits at about the lower quartile of this forecast — while "the
-level is unchanged at 62.9/day and only the extra Sunday is added" (≈ 503) sits exactly at the median.
+level is unchanged at 62.9/day and only the extra Sunday is added" (≈ 503) sits at the median.
 
 | Path | +1 increment (8 d) | implied four-week weekly g | implied Rt | death:case at +1 → +4 | Scenario |
 |---|---|---|---|---|---|
 | **P05** | 384 | 0.841 | 0.73 | 0.523 → 0.500 | The 26 November wake-and-funeral ban and the completed vaccination rounds bite hard in North Kivu, Ituri's four-week fade accelerates, the 42-day-clear zone count keeps rising past 18 of 69, and the 5 December swabbing surge turns out to have pulled confirmations forward out of December |
-| **P25** | 450 | 0.935 | 0.88 | 0.560 → 0.544 | The realised 0.885 weekly decline continues for a week and then flattens; deaths follow cases down with a one-week lag at a ratio near the 14-day pooled 0.557 |
+| **P25** | 450 | 0.916 | 0.85 | 0.560 → 0.544 | The realised 0.885 weekly decline continues for a week and then flattens; deaths follow cases down with a one-week lag at a ratio near the 14-day pooled 0.557 |
 | **P50** | 503 | 0.971 | 0.95 | 0.587 → 0.582 | A gentle erosion from the current level: Ituri keeps fading, North Kivu plateaus then slowly declines under the funeral ban, the small provinces partly recover, deaths run at ~0.59 of cases and crude CFR drifts through 50 % to ~50.7 % |
-| **P75** | 563 | 1.025 | 1.05 | 0.614 → 0.621 *before* the add-on; unchanged with it (A = 0 at p ≤ 0.75) | The epiforecasts read is right: Beni converts its ~147-case forecast, North Kivu resumes growth, Haut-Uélé grows on its 4,000 new doses, and the one-week fall was the pause and not the turn |
-| **P95** | 660 | 1.238 | 1.24 | 0.670 → 0.692 *with* the add-on (0.658 → 0.681 without) | Renewed reported growth: the 114,000 newly displaced and the collapse of access in seven Ituri health zones seed untraced chains that surface through late December, the postponed burial-alert backlog (86–87 in North Kivu on 5 December alone) clears into the confirmed series, laboratory completeness recovers — **plus a fresh data-standardisation exercise adds ~30 to cumulative deaths by +4** |
+| **P75** | 563 | 1.030 | 1.06 | 0.614 → 0.621 *before* the add-on; unchanged with it (A = 0 at p ≤ 0.75) | The epiforecasts read is right: Beni converts its ~147-case forecast, North Kivu resumes growth, Haut-Uélé grows on its 4,000 new doses, and the one-week fall was the pause and not the turn |
+| **P95** | 660 | 1.122 | 1.24 | 0.670 → 0.692 *with* the add-on (0.658 → 0.681 without) | Renewed reported growth: the 114,000 newly displaced and the collapse of access in seven Ituri health zones seed untraced chains that surface through late December, the postponed burial-alert backlog (86–87 in North Kivu on 5 December alone) clears into the confirmed series, laboratory completeness recovers — **plus a fresh data-standardisation exercise adds ~30 to cumulative deaths by +4** |
 
-(The "implied four-week weekly g" column is (new at +4 ÷ 452)^(1/4): P05 226/452 = 0.500000,
-ln = −0.693147, /4 = −0.173287 → **0.8408**; P25 318/452 = 0.703540, ln = −0.351623, /4 = −0.087906 →
-**0.9159**… recomputed on the published integers: P25 at +4 is 318, giving **0.916**; the table's
-0.935 uses the unrounded path. P75 509/452 = 1.126106, ln = 0.118777, /4 = 0.029694 → **1.0301**;
-P95 715/452 = 1.581858, ln = 0.458601, /4 = 0.114650 → **1.1215**. Rt = g^1.857 as in §4f(a); the Rt
-column uses the g values shown.)
+(The "implied four-week weekly g" and "implied Rt" columns are the values computed in §4f(b) from the
+published +4 integers relative to b₀ = 452, with Rt = g^1.857.)
 
 **Case increments and cumulatives (19 quantiles).** Increment = 503.48/432.759/418.478/402.157 ×
 e^(σ_h z) with z = −1.6449, −1.2816, −1.0364, −0.8416, −0.6745, −0.5244, −0.3853, −0.2533, −0.1257,
@@ -814,8 +812,8 @@ data-standardisation exercise adds retrospectively to the national confirmed-dea
 * Ituri's **493 confirmed deaths still to be allocated by health zone** is a classification backlog
   already inside the national totals; it generates no add-on.
 
-The risk is **not zero**, and two items this run make it slightly more concrete than last run: North
-Kivu carried **86–87 burial alerts postponed to the following day on 5 December alone**, and Ituri's
+The risk is **not zero**, and two items this run make it more concrete than last run: North Kivu
+carried **86–87 burial alerts postponed to the following day on 5 December alone**, and Ituri's
 post-mortem swabbing swung from 11 to 48 bodies in two days with 19–23 % outright burial failures —
 exactly the material a retrospective sweep would capture. This outbreak has run four documented
 harmonisation exercises (June, July, August, October) and **every documented revision has been
@@ -878,8 +876,8 @@ Cumulative check at P95: 6332 + 442 = 6,774; +436 = 7,210; +470 = 7,680; +495 = 
 The implied increment death:case ratio band at +4 runs **0.500 (P05, 113/226)** to **0.692 (P95,
 495/715)**, against this outbreak's realised Saturday-block range of 0.447–0.627; the top exceeds the
 realised maximum by 0.065 (0.011 of that from the reconciliation add-on — without it, P95 at +4 would
-be 487/715 = 0.681), and the bottom sits above the realised minimum, which is the deliberate lower-tail
-restriction flagged in §4h. The intended reading: the top of the death band is part
+be 487/715 = 0.681), and the bottom sits above the realised minimum, which is the deliberate
+lower-tail restriction flagged above. The intended reading: the top of the death band is part
 detection-degradation, part mix shift toward North Kivu's 0.664, part reporting event; the bottom is a
 mean-reversion-to-the-14-day-pooled-ratio path rather than a return to the September ratio.
 
@@ -908,7 +906,7 @@ uncertainty compounding (s_trend × h dominates s_noise from h = 2 onward): at h
 * **Row count and header.** 16 rows (2 metrics × 2 types × 4 horizons) plus the exact header line
   required by the specification.
 * **Traceability.** Every CSV value is median × e^(exponent × z) (+ add-on for deaths above hi50),
-  with the medians built in §4f/§4g, the exponents in §4h/§4i and the z grid listed in §4h; the four
+  with the medians built in §4f/§4g, the exponents in §4h/§4i and the z grid listed in §4h; four
   worked examples per metric let a reader reproduce any cell.
 * **Provenance.** Every current-outbreak figure traces to `data/processed/DRC_numerical_data_daily.csv`,
   its metadata JSON, the four INSP-derived summary JSONs, or the four `data/web_research` summary
